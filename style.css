@@ -1,0 +1,422 @@
+/* --- 1. Global Reset & Typography --- */
+:root {
+    --bg-dark: #0a0e1a;
+    --text-light: #f8fafc;
+    --text-dim: #94a3b8;
+    --accent-primary: #8b5cf6; /* Violet */
+    --accent-secondary: #06b6d4; /* Cyan */
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* --- 2. Artistic Animated Background --- */
+/* Floating colorful blobs behind the glass card */
+.bg-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    animation: float 10s infinite alternate ease-in-out;
+    opacity: 0.6;
+}
+
+.shape-1 {
+    width: 300px;
+    height: 300px;
+    background: var(--accent-primary);
+    top: 10%;
+    left: 20%;
+}
+
+.shape-2 {
+    width: 400px;
+    height: 400px;
+    background: var(--accent-secondary);
+    bottom: 10%;
+    right: 20%;
+    animation-delay: -5s;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(40px, 60px) rotate(20deg); }
+}
+
+/* --- 3. Glassmorphism Card --- */
+.glass-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 3rem 2rem;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    animation: fadeInUp 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 4. Typography Styling --- */
+h1 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(to right, #fff, #cbd5e1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+}
+
+.divider {
+    color: var(--accent-secondary);
+    margin: 0 5px;
+}
+
+h2 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    font-weight: 400;
+    font-style: italic;
+}
+
+.intro-text {
+    line-height: 1.6;
+    color: #cbd5e1;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+}
+
+/* --- 5. Creative Link Cards --- */
+.links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.link-card {
+    display: block;
+    position: relative;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    overflow: hidden; /* For the shine effect */
+}
+.google-site {
+    display: block;
+    position: relative;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    overflow: hidden;;
+}
+.google-site:hover {
+    transform: translateY(-3px) scale(1.02);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--accent-secondary);
+    box-shadow: 0 10px 20px -5px rgba(6, 182, 212, 0.2);
+}
+
+.link-title {
+    display: block;
+    color: var(--text-light);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.link-desc {
+    display: block;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+/* Hover Effects */
+.link-card:hover {
+    transform: translateY(-3px) scale(1.02);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--accent-secondary);
+    box-shadow: 0 10px 20px -5px rgba(6, 182, 212, 0.2);
+}
+
+/* Shine Animation on Hover */
+.shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent);
+    transform: skewX(-20deg);
+    transition: 0.5s;
+}
+
+.link-card:hover .shine {
+    left: 150%;
+    transition: 0.7s;
+}
+
+/* --- 6. Footer --- */
+.site-footer {
+    margin-top: auto;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--glass-border);
+    width: 100%;
+    text-align: center;
+}
+
+.site-footer p {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 480px) {
+    h1 { font-size: 2rem; }
+    .glass-container { padding: 2rem 1.5rem; width: 95%; }
+}/* --- Projects Section --- */
+.projects {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--glass-border);
+    text-align: left; /* Align text to left for better readability in grid */
+}
+
+.projects h2 {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.projects > p {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+}
+
+/* Contact section */
+.contact {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--glass-border);
+    text-align: center;
+}
+.contact-desc {
+    color: var(--text-dim);
+    margin-bottom: 1rem;
+}
+.contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: center;
+}
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text-light);
+}
+.contact-link {
+    text-decoration: none;
+    color: var(--text-light);
+    padding: 0.5rem 0.75rem;
+    background: rgba(255,255,255,0.02);
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+}
+.social .social-link {
+    margin: 0 0.35rem;
+    text-decoration: none;
+    padding: 0.4rem 0.6rem;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.02);
+    color: var(--text-light);
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+.social .social-link:hover {
+    border-color: var(--accent-secondary);
+    transform: translateY(-2px);
+}
+
+/* Responsive: contact row on wider screens */
+@media (min-width: 768px) {
+    .contact-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .contact-item { margin: 0 0.5rem; }
+}
+
+/* Horizontal Row Layout for Projects */
+.project-grid {
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem; /* breathing room for scrollbar */
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+}
+/* Custom lightweight scrollbar for horizontal row */
+.project-grid::-webkit-scrollbar { height: 8px; }
+.project-grid::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); border-radius: 8px; }
+
+.project-item {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--glass-border);
+    padding: 1.5rem;
+    border-radius: 16px;
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 320px; /* ensure horizontal layout */
+    flex: 0 0 320px;
+    scroll-snap-align: start;
+}
+/* Reduce item width on small screens */
+@media (max-width: 480px) {
+    .project-item { min-width: 260px; flex: 0 0 260px; }
+}
+
+.project-item h3 {
+    font-family: var(--font-heading);
+    color: var(--accent-secondary);
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+}
+
+.project-item p {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+}
+
+/* Project Link styled as a small button */
+.project-item a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 8px 16px;
+    border: 1px solid var(--accent-primary);
+    border-radius: 8px;
+    align-self: flex-start;
+    transition: all 0.3s ease;
+}
+
+/* Hover Effects for Project Cards */
+.project-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-5px);
+    border-color: var(--accent-primary);
+    box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.3);
+}
+
+.project-item a:hover {
+    background: var(--accent-primary);
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+}
+
+/* Responsive: expand container and switch projects to grid on larger screens */
+@media (min-width: 768px) {
+    /* Make the glass card wider on tablet and up */
+    .glass-container {
+        max-width: 900px;
+        padding: 3.5rem 3rem;
+        width: 95%;
+    }
+
+    /* Use a two-column grid for projects on medium screens */
+    .project-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        margin-top: 2rem;
+        overflow-x: visible;
+        padding-bottom: 0;
+        -webkit-overflow-scrolling: auto;
+        scroll-snap-type: none;
+    }
+
+    .project-item {
+        min-width: auto;
+        flex: 1 1 auto;
+        scroll-snap-align: none;
+    }
+}
+
+@media (min-width: 1200px) {
+    /* Bigger glass container for large screens */
+    .glass-container {
+        max-width: 1200px;
+        padding: 4rem 4rem;
+    }
+
+    /* Three-column layout for wide screens */
+    .project-grid {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* Extra large screens — add a little more breathing room */
+@media (min-width: 1600px) {
+    .glass-container { max-width: 1400px; }
+}
